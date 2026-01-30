@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="10" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1" fx:controller="com.maisonneuve.neonjavafx.Productcontroller">
+    <padding>
+        <Insets bottom="15" left="15" right="15" top="15" />
+    </padding>
+
+    <!-- Tableau des produits -->
+    <TableView fx:id="tableView" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idCol" prefWidth="50" text="ID" />
+            <TableColumn fx:id="nameCol" prefWidth="150" text="Nom" />
+            <TableColumn fx:id="priceCol" prefWidth="100" text="Prix ($)" />
+            <TableColumn fx:id="qtyCol" prefWidth="100" text="Quantité" />
+        </columns>
+    </TableView>
+
+    <!-- Formulaire -->
+    <VBox spacing="10">
+        <padding>
+            <Insets top="10" />
+        </padding>
+
+        <Label text="Nom :" />
+        <TextField fx:id="nameField" promptText="Nom du produit" />
+
+        <Label text="Prix :" />
+        <TextField fx:id="priceField" promptText="Prix" />
+
+        <Label text="Quantité :" />
+        <TextField fx:id="quantityField" promptText="Quantité" />
+
+        <!-- Boutons CRUD -->
+        <HBox spacing="10">
+            <Button onAction="#addProduct" text="Ajouter" />
+            <Button onAction="#UpdateProduct" text="Modifier" />
+            <Button onAction="#deleteProduct" text="Supprimer" />
+            <Button onAction="#clearField" text="Effacer" />
+        </HBox>
+    </VBox>
+</VBox>
